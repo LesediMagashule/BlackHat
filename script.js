@@ -1,87 +1,57 @@
 
-// GET ALL THE BUTTONS
+// WhatsApp number (South African country code included)
+const whatsappNumber = "27672969465";
 
-const enterButton = document.getElementById("enterButton");
-const nextButton = document.getElementById("nextButton");
-const storyNextButton = document.getElementById("storyNextButton");
-
-const yesButton = document.getElementById("yesButton");
-const talkButton = document.getElementById("talkButton");
-
-
-// GET ALL THE SCREENS
-
+// Screen navigation
 const landing = document.getElementById("landing");
-const navbar = document.getElementById("navbar");
-
 const introScreen = document.getElementById("introScreen");
 const storyScreen = document.getElementById("storyScreen");
 const questionScreen = document.getElementById("questionScreen");
 
-const responseMessage = document.getElementById("responseMessage");
+// Buttons
+const enterButton = document.getElementById("enterButton");
+const nextButton = document.getElementById("nextButton");
+const storyNextButton = document.getElementById("storyNextButton");
+const yesButton = document.getElementById("yesButton");
+const talkButton = document.getElementById("talkButton");
 
-
-// SCREEN 1 TO SCREEN 2
-
+// Welcome screen to introduction
 enterButton.addEventListener("click", function () {
-
     landing.style.display = "none";
-    navbar.style.display = "none";
-
-    introScreen.classList.add("show");
-
-    window.scrollTo(0, 0);
-
+    introScreen.style.display = "block";
 });
 
-
-// SCREEN 2 TO SCREEN 3
-
+// Introduction to story
 nextButton.addEventListener("click", function () {
-
-    introScreen.classList.remove("show");
     introScreen.style.display = "none";
-
-    storyScreen.classList.add("show");
-
-    window.scrollTo(0, 0);
-
+    storyScreen.style.display = "block";
 });
 
-
-// SCREEN 3 TO SCREEN 4
-
+// Story to final question
 storyNextButton.addEventListener("click", function () {
-
-    storyScreen.classList.remove("show");
     storyScreen.style.display = "none";
-
-    questionScreen.classList.add("show");
-
-    window.scrollTo(0, 0);
-
+    questionScreen.style.display = "block";
 });
 
+// Open WhatsApp with a prepared message
+function sendWhatsAppMessage(message) {
+    const whatsappLink =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
 
-// HIS YES RESPONSE
+    window.open(whatsappLink, "_blank");
+}
 
+// YES response
 yesButton.addEventListener("click", function () {
-
-    responseMessage.textContent =
-        "Then it's official! Here's to us. ♡";
-
-    yesButton.textContent = "MY FAVOURITE YES ♡";
-
-    yesButton.disabled = true;
-
+    sendWhatsAppMessage(
+        "Hey! ❤️ I went through your Blackhat website, and my answer is YES! Let's make it official. ♡"
+    );
 });
 
-
-// HIS TALK RESPONSE
-
+// Let's talk response
 talkButton.addEventListener("click", function () {
-
-    responseMessage.textContent =
-        "Of course. Let's talk about it. ❤️";
-
+    sendWhatsAppMessage(
+        "Hey! ❤️ I went through your Blackhat website. I'd like us to talk about it. ♡"
+    );
 });
